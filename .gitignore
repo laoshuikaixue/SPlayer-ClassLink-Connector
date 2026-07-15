@@ -1,0 +1,15 @@
+# 本地测试
+test/
+coverage/
+
+# 构建与依赖
+node_modules/
+dist/
+out/
+*.log
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

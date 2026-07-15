@@ -1,0 +1,10 @@
+{
+  "name": "splayer-classlink-connector",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check ClassLink.js",
+    "test": "node --test test/*.test.mjs"
+  }
+}

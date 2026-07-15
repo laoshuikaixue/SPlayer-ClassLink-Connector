@@ -1,0 +1,8 @@
+# SPlayer ClassLink Connector
+
+将 `ClassLink.js` 导入 SPlayer-Next 的插件管理，随后填写 ClassIsland 插件设置页中生成的连接令牌。
+
+- 默认地址：`http://127.0.0.1:50064`
+- 需要 SPlayer-Next 插件 API level 4
+- 只发送 SPlayer 已解析的结构化歌词，不会自行搜索或重新解析歌词
+- 播放时每秒最多发送一次轻量时间锚点，逐字动画由 ClassIsland 本地渲染

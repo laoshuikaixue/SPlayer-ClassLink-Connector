@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/laoshuikaixue/SPlayer-ClassLink-Connector/protocol/v1.schema.json",
+  "title": "SPlayer ClassLink protocol v1 state",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "instanceId",
+    "startedAtUnixMs",
+    "stateRevision",
+    "trackRevision",
+    "lyrics",
+    "playback"
+  ],
+  "properties": {
+    "protocolVersion": { "const": 1 },
+    "instanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "startedAtUnixMs": { "type": "integer", "minimum": 0 },
+    "stateRevision": { "type": "integer", "minimum": 0 },
+    "trackRevision": { "type": "integer", "minimum": 0 },
+    "trackKey": { "type": ["string", "null"] },
+    "track": { "type": ["object", "null"] },
+    "lyrics": {
+      "type": "object",
+      "required": ["status", "revision", "lines"],
+      "properties": {
+        "status": { "enum": ["loading", "ready", "none"] },
+        "revision": { "type": "integer", "minimum": 0 },
+        "source": { "type": ["string", "null"] },
+        "format": { "type": ["string", "null"] },
+        "platform": { "type": ["string", "null"] },
+        "lines": { "type": "array" }
+      }
+    },
+    "playback": {
+      "type": "object",
+      "required": ["positionMs", "state", "speed", "lyricOffsetMs", "sentAtUnixMs"]
+    },
+    "cover": { "type": ["object", "null"] }
+  }
+}
