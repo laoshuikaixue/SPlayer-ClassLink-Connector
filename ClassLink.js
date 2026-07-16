@@ -1,6 +1,6 @@
 /**
  * @name ClassLink Connector for SPlayer
- * @version 1.0.2
+ * @version 1.0.3
  * @description 通过 ClassLink 将 SPlayer 的结构化歌词、播放状态与封面同步到 ClassIsland
  * @author laoshuikaixue
  * @id laoshuikaixue.classlink-splayer-connector
@@ -10,7 +10,7 @@
  */
 
 const PROTOCOL_VERSION = 1;
-const CONNECTOR_VERSION = "1.0.2";
+const CONNECTOR_VERSION = "1.0.3";
 const DEFAULT_PORT = 38973;
 const STATE_DEBOUNCE_MS = 30;
 const ROUTINE_ANCHOR_INTERVAL_MS = 1000;
