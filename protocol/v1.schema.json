@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/laoshuikaixue/SPlayer-ClassLink-Connector/protocol/v1.schema.json",
-  "title": "SPlayer ClassLink protocol v1 state",
+  "$id": "https://github.com/laoshuikaixue/ClassLink-SPlayer-Connector/protocol/v1.schema.json",
+  "title": "ClassLink protocol v1 state",
   "type": "object",
   "required": [
     "protocolVersion",
@@ -16,6 +16,9 @@
     "protocolVersion": { "const": 1 },
     "instanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
     "startedAtUnixMs": { "type": "integer", "minimum": 0 },
+    "appId": { "type": "string", "maxLength": 128 },
+    "appName": { "type": "string", "maxLength": 128 },
+    "connectorName": { "type": "string", "maxLength": 128 },
     "stateRevision": { "type": "integer", "minimum": 0 },
     "trackRevision": { "type": "integer", "minimum": 0 },
     "trackKey": { "type": ["string", "null"] },

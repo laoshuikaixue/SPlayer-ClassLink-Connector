@@ -1,17 +1,17 @@
 /**
- * @name SPlayer ClassLink Connector
- * @version 1.0.1
- * @description 将 SPlayer 的结构化歌词、播放状态与封面同步到 ClassIsland
+ * @name ClassLink Connector for SPlayer
+ * @version 1.0.2
+ * @description 通过 ClassLink 将 SPlayer 的结构化歌词、播放状态与封面同步到 ClassIsland
  * @author laoshuikaixue
- * @id laoshuikaixue.splayer-classlink-connector
+ * @id laoshuikaixue.classlink-splayer-connector
  * @type control
  * @apiLevel 4
  * @grant network
  */
 
 const PROTOCOL_VERSION = 1;
-const CONNECTOR_VERSION = "1.0.1";
-const DEFAULT_PORT = 50064;
+const CONNECTOR_VERSION = "1.0.2";
+const DEFAULT_PORT = 38973;
 const STATE_DEBOUNCE_MS = 30;
 const ROUTINE_ANCHOR_INTERVAL_MS = 1000;
 const HEARTBEAT_INTERVAL_MS = 10000;
@@ -165,6 +165,9 @@ const buildStatePayload = () => ({
   protocolVersion: PROTOCOL_VERSION,
   instanceId,
   startedAtUnixMs,
+  appId: "splayer-next",
+  appName: "SPlayer-Next",
+  connectorName: "ClassLink Connector for SPlayer",
   connectorVersion: CONNECTOR_VERSION,
   appVersion: splayer.appVersion,
   stateRevision,
@@ -369,6 +372,7 @@ splayer.register({
       default: DEFAULT_PORT,
       min: 1024,
       max: 65535,
+      description: "ClassIsland 的本机监听端口",
     },
     {
       key: "token",
