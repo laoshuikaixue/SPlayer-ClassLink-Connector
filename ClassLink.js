@@ -202,10 +202,11 @@ const flushState = async () => {
   try {
     while (stateDirty) {
       stateDirty = false;
-      await request("/v1/state", {
+      const response = await request("/v1/state", {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(buildStatePayload()),
       });
+      if (response.body?.coverRequired === true && currentCover) coverDirty = true;
       markConnected();
     }
   } catch (error) {
@@ -288,7 +289,7 @@ const flushCover = async () => {
       });
       splayer.log.debug("ClassLink 已发送封面：", sendingCover.hash.slice(0, 12));
       markConnected();
-      if (sendingCover !== currentCover) coverDirty = true;
+      coverDirty = sendingCover !== currentCover;
     }
   } catch (error) {
     coverDirty = true;
